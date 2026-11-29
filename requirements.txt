@@ -1,0 +1,4 @@
+fastapi>=0.115
+python-socketio>=5.11
+telethon>=1.36
+uvicorn[standard]>=0.30
