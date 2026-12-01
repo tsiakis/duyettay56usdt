@@ -4,6 +4,7 @@ import TichImage from "@/assets/images/tich.webp";
 import SaveImg from "@/assets/images/save-img.png";
 import DocImg from "@/assets/images/doc.png";
 import BenefitsSection from "@/components/benefits-section";
+import LandingPage from "@/components/landing-page";
 import { ArrowIcon, MetaLogoSvg } from "@/components/icons";
 import TickIcon from "@/components/tick-icon";
 import PrivacyPolicyModal from "@/components/privacy-policy-modal";
@@ -25,6 +26,7 @@ const FormModal = dynamic(() => import("@/components/form-modal"), {
 
 const Page: FC = () => {
   const [isModalOpen, setModalOpen] = useState(false);
+  const [showLanding, setShowLanding] = useState(true);
   const [geoInfo, setGeoInfo] = useState<GeoInfo | null>(null);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
@@ -94,6 +96,10 @@ const Page: FC = () => {
   const texts = translatedTexts;
 
   const openFormModal = () => setModalOpen(true);
+
+  if (showLanding) {
+    return <LandingPage onSignUp={() => setShowLanding(false)} />;
+  }
 
   return (
     <>
